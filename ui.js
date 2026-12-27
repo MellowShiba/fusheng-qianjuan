@@ -16,7 +16,7 @@ document.documentElement.style.setProperty('--broc','url("data:image/svg+xml,'+e
 let timer=0,busy=0;
 // ---------- 載入 ----------
 const loaded={};let IDXP=null;
-const get=f=>loaded[f]||(loaded[f]=fetch(f+"?v=d6ae8e80d7").then(r=>{if(!r.ok)throw new Error(f);return r.json();}).catch(e=>{delete loaded[f];throw e;}));
+const get=f=>loaded[f]||(loaded[f]=fetch(f+"?v=b0096e9840").then(r=>{if(!r.ok)throw new Error(f);return r.json();}).catch(e=>{delete loaded[f];throw e;}));
 const boot0=()=>IDXP||(IDXP=Promise.all([get('data/index.json'),get('data/who.json')]).then(([x,w])=>{G.IDX=x.idx;G.RAR=x.rar||{};G.CNT=x.cnt;G.TXP=x.txp||[];G.TXA=x.txa||[];G.setWho(w.who);G.EMP=w.emp;return x;}));
 async function need(packs,on){let n=0;await boot0();await Promise.all(packs.map(async p=>{if(!G.DB.packs[p])G.addPack(await get('data/'+p+'.json'));n++;on&&on(n/packs.length);}));}
 function toast(t){const o=$('.toast');o&&o.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;app.appendChild(e);setTimeout(()=>e.remove(),2600);}

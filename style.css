@@ -93,3 +93,7 @@ textarea{width:100%;height:110px;background:var(--paper2);border:1px solid var(-
 .meters.ba{grid-template-columns:repeat(5,1fr)}.meters.off{display:none}.row.r3{grid-template-columns:repeat(3,1fr)}
 .map.ba{display:block;width:100%;max-width:520px;margin:10px auto 0}
 .inp{display:flex;gap:8px;margin-top:8px}.inp input{flex:1;min-width:0;font:500 17px/1.4 var(--kai);padding:9px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}.inp .btn{width:auto;padding:0 16px}
+
+/* 網站版補充：手機可視高度不夠時，首頁書名縮小，不要被按鈕蓋住 */
+@media(max-width:700px) and (max-height:800px){.menu .ttl{top:clamp(18px,4dvh,40px)}.menu .ttl h1{font-size:clamp(28px,calc((100dvh - 455px)/4.6),14vw)}.menu .tag{top:clamp(18px,5dvh,44px)}}
+@media(max-width:700px) and (max-height:590px){.menu .tag{display:none}.mode p{min-height:0}.menu .act{gap:8px;padding-block:10px calc(10px + env(safe-area-inset-bottom))}}

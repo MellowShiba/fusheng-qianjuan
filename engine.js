@@ -46,7 +46,7 @@ G.eraS=s=>{const e=G.ERA[s.era];return e&&e.x&&s.year>=e.y[0]&&s.year<=e.y[1]?s.
 function person(s,id){return id==null?null:s.cast[id];}
 const alive=(s,p)=>p&&p.al;
 // 歷史人物用虛歲
-G.sui=s=>{const w=DB.legend[s.leg];const y=s.over?s.dy:s.year;return w?(y===w.d&&w.sui||span(s.by,y)+1):s.age;};
+G.sui=s=>{if(!s.leg)return s.age;const w=DB.legend[s.leg]||{};const y=s.over?s.dy:s.year;return y===w.d&&w.sui||span(s.by,y)+1;};
 function castOf(s,r){return s.cast.filter(p=>p.k===r&&p.al);}
 G.castOf=castOf;G.person=person;
 function pers(s,r,ctx){ // 目前場景裡 r 指的是誰

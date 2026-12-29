@@ -25,7 +25,7 @@ document.documentElement.style.setProperty('--broc','url("data:image/svg+xml,'+e
 let timer=0,busy=0;
 // ---------- 載入 ----------
 const loaded={};let IDXP=null;
-const get=f=>loaded[f]||(loaded[f]=fetch(f+"?v=6e8c855173").then(r=>{if(!r.ok)throw new Error(f);return r.json();}).catch(e=>{delete loaded[f];throw e;}));
+const get=f=>loaded[f]||(loaded[f]=fetch(f+"?v=d52b90ba36").then(r=>{if(!r.ok)throw new Error(f);return r.json();}).catch(e=>{delete loaded[f];throw e;}));
 const boot0=()=>IDXP||(IDXP=Promise.all([get('data/index.json'),get('data/who.json')]).then(([x,w])=>{G.IDX=x.idx;G.RAR=x.rar||{};G.CNT=x.cnt;G.TXP=x.txp||[];G.TXA=x.txa||[];G.setWho(w.who);G.EMP=w.emp;return x;}));
 async function need(packs,on){let n=0;await boot0();await Promise.all(packs.map(async p=>{if(!G.DB.packs[p])G.addPack(await get('data/'+p+'.json'));n++;on&&on(n/packs.length);}));}
 function toast(t){const o=$('.toast');o&&o.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;app.appendChild(e);setTimeout(()=>e.remove(),2600);}
@@ -75,7 +75,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(c
 // ---------- 首頁 ----------
 const MENU=['mount dawn','river dusk','city night','temple day snow','lake day spring','desert dusk','bridge day','pass day autumn'];
 function menu(){stop();clearTimeout(timer);app.className='';const s=D.s&&!D.s.over?D.s:null,m=M(),ot=D.alt&&D.alt.s&&!D.alt.s.over;
- app.innerHTML=`<div class="menu${s?' hs':''}"><canvas aria-hidden="true"></canvas><div class="veil"></div><p class="tag">兩千年裡的某一年，<br>某一戶人家的門開了，<br>你哭出第一聲。</p><div class="ttl"><h1>浮生千卷</h1><span class="seal">${h(m.lives?'第'+G.cn(m.lives+1)+'世':'開卷')}</span></div>
+ app.innerHTML=`<div class="menu${s?' hs':''}${/night/.test(MENU[(m.lives||0)%MENU.length])?' nt':''}"><canvas aria-hidden="true"></canvas><div class="veil"></div><p class="tag">兩千年裡的某一年，<br>某一戶人家的門開了，<br>你哭出第一聲。</p><div class="ttl"><h1>浮生千卷</h1><span class="seal">${h(m.lives?'第'+G.cn(m.lives+1)+'世':'開卷')}</span></div>
  <div class="act"><div class="mode"><div role="group" aria-label="模式">${Object.keys(G.MODES).map(k=>`<button data-md="${k}" class="${D.mode===k?'on':''}" aria-pressed="${D.mode===k}">${G.MODES[k][0]}</button>`).join('')}</div><p>${h(G.MODES[D.mode][1])}</p>${ot?`<p class="ot">${G.MODES[real()?'fun':'real'][0]}還有${h(D.alt.s.name)}的一生沒過完，切過去就能接著過。</p>`:''}</div>
  ${s?`<button class="btn red" id="cont">接著過${h(s.name)}的一生（${dispAge(s)}歲）</button>`:''}<button class="btn ${s?'sub':'red'}" id="go">${s?'放下這一生，重新投胎':'投胎'}</button><div class="row${real()?'':' r3'}"><button class="btn sub" id="ppl">${real()?'成為歷史人物':'歷史人物'}</button><button class="btn sub" id="cus">${real()?'自選時代出身':'自選出身'}</button>${real()?'':'<button class="btn sub" id="bat">爭天下</button>'}</div><div class="mini"><button id="roll">輪迴長卷</button><button id="codex">史鑑圖鑑</button><button id="set">存檔與說明</button><button data-fsb>字體大小</button></div></div></div>`;
  const e=Object.keys(G.ERA).filter(k=>!G.ERA[k].x);scene($('.menu canvas'),{sc:MENU[(m.lives||0)%MENU.length],era:e[(m.lives*3+4)%8],seed:77+(m.lives||0),key:'m'+m.lives+D.mode});

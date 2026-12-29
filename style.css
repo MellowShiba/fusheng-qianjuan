@@ -126,3 +126,5 @@ textarea{width:100%;height:110px;background:var(--paper2);border:1px solid var(-
 .end .top .cap{position:absolute;top:0;right:0;z-index:1;max-width:calc(100% - 62px);font:400 calc(12.5px*var(--fs2))/1.35 var(--kai);color:#f3e9cf;background:rgba(12,24,34,.66);padding:3px 9px}
 /* 窄手機配特大字，標題列的模式名稱不要把標題擠成兩行 */
 .bar>span{font-size:calc(14px*var(--fs2))!important;white-space:nowrap}
+/* 夜景首頁，書名和題詞改淺色 */
+.menu.nt .ttl,.menu.nt .tag{color:#f7ecd0}.menu.nt .ttl h1{text-shadow:0 0 14px rgba(8,18,30,.9),0 0 3px rgba(8,18,30,.8)}.menu.nt .tag{text-shadow:0 0 8px rgba(8,18,30,1),0 0 2px rgba(8,18,30,.9)}
